@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>chart test</title></head>
+<body>
+<div id="host"></div>
+<pre id="log"></pre>
+<script src="assets/js/mg-core.js"></script>
+<script src="assets/js/mg-charts.js"></script>
+<script>
+(function () {
+  var out = [];
+  var values = [13230, 13565, 13691, 14118, 14295, 14487, 14913, 15076];
+  var host = document.getElementById('host');
+  MG.charts.render(host, {
+    points: values.map(function (v, i) { return { label: String(2019 + i), value: v }; }),
+    unit: 'ha',
+    color: '#17705d'
+  });
+  out.push('ha ticks: ' + Array.prototype.map.call(host.querySelectorAll('text.chart-tick'), function (t) {
+    return t.textContent;
+  }).join(' | '));
+
+  var host2 = document.createElement('div');
+  document.body.appendChild(host2);
+  MG.charts.render(host2, {
+    points: [69.9, 70.9, 71.4, 72.5, 73, 73.8, 74.7, 75.4].map(function (v, i) { return { label: String(2019 + i), value: v }; }),
+    unit: '%',
+    color: '#1b6f92',
+    target: { value: 80, label: 'Target 80%' }
+  });
+  out.push('pct ticks: ' + Array.prototype.map.call(host2.querySelectorAll('text.chart-tick'), function (t) {
+    return t.textContent;
+  }).join(' | '));
+
+  document.getElementById('log').textContent = out.join('\n');
+})();
+</script>
+</body>
+</html>

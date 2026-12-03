@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0c3a33">
+<title>Dashboard — Mangrove Monitor</title>
+<meta name="description" content="Mangrove Monitor dashboard: track mangrove cover, seedling survival and restoration projects across ten sample coastal sites.">
+<link rel="stylesheet" href="assets/css/mangrove.css">
+</head>
+<body class="page">
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html" aria-label="Mangrove Monitor home">
+      <span class="brand-mark" data-brand-mark aria-hidden="true"></span>
+      <span class="brand-text">
+        <strong>Mangrove Monitor</strong>
+        <span>Coastal forest tracking</span>
+      </span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="nav-toggle-bars" aria-hidden="true"></span>
+      Menu
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Primary">
+      <a href="index.html">Dashboard</a>
+      <a href="project.html">Projects</a>
+      <a href="report.html">Add a report</a>
+      <p class="sample-chip"><span class="sample-dot" aria-hidden="true"></span>Sample data</p>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-inner">
+      <p class="eyebrow">Coastal forest monitoring</p>
+      <h1 id="hero-title">Mangrove Monitor</h1>
+      <p class="hero-lede">
+        Follow mangrove cover, seedling survival and restoration work across ten coastal sites.
+        Every figure on this page is labelled sample data, so you can try the whole workflow
+        before any live source is connected.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn--primary" href="report.html">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          Add a monitoring report
+        </a>
+        <a class="btn btn--ghost" href="project.html">Browse projects</a>
+      </div>
+      <ul class="hero-facts">
+        <li><span class="fact-k">Sample sites</span><span class="fact-v" id="fact-sites">10</span></li>
+        <li><span class="fact-k">Latest report</span><span class="fact-v" id="fact-latest">—</span></li>
+        <li><span class="fact-k">Data status</span><span class="fact-v">Sample · not live</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="wrap dashboard">
+
+    <section class="panel filters" aria-labelledby="filters-title">
+      <div class="panel-head plan-head">
+        <div>
+          <h2 id="filters-title">Filter the view</h2>
+          <p>Filters apply to the map, the summary cards, both charts and the report list.</p>
+        </div>
+        <p class="tag tag--soft">Sample data · 2019–2026</p>
+      </div>
+      <div class="filter-grid">
+        <div class="field">
+          <label for="f-location">Location</label>
+          <select class="control" id="f-location" data-filter="location"></select>
+        </div>
+        <div class="field">
+          <label for="f-project">Project</label>
+          <select class="control" id="f-project" data-filter="project"></select>
+        </div>
+        <div class="field">
+          <label for="f-from">Reports from</label>
+          <input class="control" id="f-from" data-filter="from" type="date" min="2019-01-01" max="2026-11-30" value="2019-01-01">
+        </div>
+        <div class="field">
+          <label for="f-to">Reports to</label>
+          <input class="control" id="f-to" data-filter="to" type="date" min="2019-01-01" max="2026-11-30" value="2026-11-30">
+        </div>
+        <div class="field field--action">
+          <button type="button" class="btn btn--secondary" data-filter-reset>Reset filters</button>
+        </div>
+      </div>
+      <p class="filter-status" id="filter-status" role="status" aria-live="polite">
+        Showing all ten sample sites from 2019 to 2026.
+      </p>
+    </section>
+
+    <section class="section" aria-labelledby="summary-title">
+      <div class="section-head">
+        <h2 id="summary-title">At a glance</h2>
+        <p class="section-note">Sample data · latest report <span data-updated>—</span></p>
+      </div>
+      <div class="cards" id="summary-cards"></div>
+    </section>
+
+    <section class="panel map-panel" aria-labelledby="map-title">
+      <div class="panel-head panel-head--row">
+        <div>
+          <h2 id="map-title">Mangrove sites and projects</h2>
+          <p>Markers are sample sites plotted from latitude and longitude on a simplified coastline.</p>
+        </div>
+        <p class="tag tag--soft">Schematic map · not a live basemap</p>
+      </div>
+
+      <div class="map-layout">
+        <div id="map-canvas" class="map-host"></div>
+        <div class="map-side">
+          <h3 class="map-side-title">Selected site</h3>
+          <div id="map-detail" class="map-detail"></div>
+          <h3 class="map-side-title">Sites in view</h3>
+          <ul id="map-site-list" class="site-list"></ul>
+        </div>
+      </div>
+
+      <ul class="legend" aria-label="Map legend">
+        <li><span class="legend-dot" data-kind="project" aria-hidden="true"></span>Restoration project</li>
+        <li><span class="legend-dot" data-kind="monitoring" aria-hidden="true"></span>Monitoring site</li>
+        <li><span class="legend-halo" aria-hidden="true"></span>Approximate mangrove extent</li>
+      </ul>
+
+      <details class="placeholder">
+        <summary>No live map is connected — how real data would fit here</summary>
+        <div class="placeholder-body">
+          <p>
+            This map is drawn from sample coordinates so the app works offline, straight from a folder.
+            A production version would replace the drawing without changing the page:
+          </p>
+          <ul>
+            <li><strong>Basemap:</strong> swap the schematic SVG for Leaflet or MapLibre with OpenStreetMap or satellite tiles.</li>
+            <li><strong>Mangrove extent:</strong> pull polygons from Global Mangrove Watch (JAXA) or ESA WorldCover and refresh them every few years.</li>
+            <li><strong>Site register:</strong> load sites from an API so new monitoring points appear without a code change.</li>
+            <li><strong>Field work offline:</strong> cache tiles and reports with a service worker, then sync when crews are back on a network.</li>
+          </ul>
+        </div>
+      </details>
+    </section>
+
+    <div class="chart-grid">
+      <section class="panel" aria-labelledby="cover-title">
+        <div class="panel-head">
+          <h2 id="cover-title">Mangrove cover over time</h2>
+          <p>Hectares of mapped mangrove forest for the sites in view.</p>
+        </div>
+        <div id="chart-cover" class="chart"></div>
+      </section>
+
+      <section class="panel" aria-labelledby="survival-title">
+        <div class="panel-head">
+          <h2 id="survival-title">Tree survival over time</h2>
+          <p>Share of planted seedlings surviving, weighted by site area.</p>
+        </div>
+        <div id="chart-survival" class="chart"></div>
+      </section>
+    </div>
+    <p class="chart-note" id="chart-note">Hover, tap or focus a point for exact values.</p>
+
+    <section class="panel" aria-labelledby="reports-title">
+      <div class="panel-head panel-head--row">
+        <div>
+          <h2 id="reports-title">Recent monitoring reports</h2>
+          <p>Field observations recorded by the sample monitoring team.</p>
+        </div>
+        <a class="btn btn--secondary" href="report.html">Add a report</a>
+      </div>
+      <div id="report-list" class="report-list"></div>
+    </section>
+
+    <section class="panel" aria-labelledby="data-title">
+      <div class="panel-head">
+        <h2 id="data-title">Connecting real data later</h2>
+        <p>Sample data lives in this browser only — nothing is uploaded and no network request is made.</p>
+      </div>
+      <ol class="steps">
+        <li>
+          <h3>Choose an extent source</h3>
+          <p>Global Mangrove Watch provides global polygons; national forest departments often publish finer coastal layers. Either can replace the modelled cover series.</p>
+        </li>
+        <li>
+          <h3>Add a tile map and site GeoJSON</h3>
+          <p>Leaflet or MapLibre can sit inside the same panel. Sites become GeoJSON points with the fields already used here: name, region, area and project.</p>
+        </li>
+        <li>
+          <h3>Move reports behind an API</h3>
+          <p>The report form already validates date, site, area, survival and notes. Point it at a POST endpoint and upload photos to object storage with signed URLs.</p>
+        </li>
+        <li>
+          <h3>Keep field crews working offline</h3>
+          <p>Queue submissions in IndexedDB and sync when a connection returns — useful on boats and in the delta.</p>
+        </li>
+      </ol>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p>Mangrove Monitor · a sample-data demo. Not connected to live environmental data.</p>
+    <p><a href="project.html">Projects</a> · <a href="report.html">Add a report</a> · <span data-year>2026</span></p>
+  </div>
+</footer>
+
+<script src="assets/js/mg-core.js" defer></script>
+<script src="assets/js/mg-ui.js" defer></script>
+<script src="assets/js/mg-map.js" defer></script>
+<script src="assets/js/mg-charts.js" defer></script>
+<script src="assets/js/page-dashboard.js" defer></script>
+</body>
+</html>

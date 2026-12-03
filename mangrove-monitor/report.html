@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0c3a33">
+<title>Add a monitoring report — Mangrove Monitor</title>
+<meta name="description" content="Record a mangrove monitoring visit: date, location, observations, photos and notes. Sample workspace, saved locally.">
+<link rel="stylesheet" href="assets/css/mangrove.css">
+</head>
+<body class="page">
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html" aria-label="Mangrove Monitor home">
+      <span class="brand-mark" data-brand-mark aria-hidden="true"></span>
+      <span class="brand-text">
+        <strong>Mangrove Monitor</strong>
+        <span>Coastal forest tracking</span>
+      </span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="nav-toggle-bars" aria-hidden="true"></span>
+      Menu
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Primary">
+      <a href="index.html">Dashboard</a>
+      <a href="project.html">Projects</a>
+      <a href="report.html">Add a report</a>
+      <p class="sample-chip"><span class="sample-dot" aria-hidden="true"></span>Sample data</p>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap page-body">
+    <header class="page-intro">
+      <p class="eyebrow">Field workflow</p>
+      <h1>Add a monitoring report</h1>
+      <p class="lede">
+        Record what you saw at a site. The report is checked, then saved in this browser so it
+        appears on the dashboard and on the site’s project page.
+      </p>
+      <p class="tag tag--soft">Sample workspace · nothing is uploaded</p>
+    </header>
+
+    <div class="report-layout">
+      <div id="report-card" class="panel form-panel" tabindex="-1">
+        <form id="report-form" novalidate>
+          <div id="form-errors" class="error-summary" tabindex="-1" role="alert" hidden></div>
+
+          <fieldset class="form-section">
+            <legend><span class="section-num" aria-hidden="true">1</span> Where and when</legend>
+            <p class="section-help">Required fields are marked with an asterisk.</p>
+
+            <div class="field-row">
+              <div class="field">
+                <label class="field-label" for="r-date">Visit date <span class="req" aria-hidden="true">*</span></label>
+                <input class="control" id="r-date" name="date" type="date" required
+                       aria-describedby="r-date-hint err-date">
+                <p class="field-hint" id="r-date-hint">The day the observations were made.</p>
+                <p class="field-error" id="err-date" data-error-for="date"></p>
+              </div>
+
+              <div class="field">
+                <label class="field-label" for="r-site">Site <span class="req" aria-hidden="true">*</span></label>
+                <select class="control" id="r-site" name="site" required
+                        aria-describedby="r-site-hint err-siteId">
+                  <option value="">Choose a site</option>
+                </select>
+                <p class="field-hint" id="r-site-hint">Pick a site to see its sample project and latest survival rate.</p>
+                <p class="field-error" id="err-siteId" data-error-for="siteId"></p>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label class="field-label" for="r-area">Area surveyed, hectares <span class="req" aria-hidden="true">*</span></label>
+                <input class="control" id="r-area" name="areaHa" type="number" inputmode="decimal"
+                       min="0.1" max="5000" step="0.1" required
+                       aria-describedby="r-area-hint err-areaHa">
+                <p class="field-hint" id="r-area-hint">The mangrove area you walked or surveyed on this visit.</p>
+                <p class="field-error" id="err-areaHa" data-error-for="areaHa"></p>
+              </div>
+
+              <div class="field">
+                <label class="field-label" for="r-survival">Estimated survival, percent <span class="req" aria-hidden="true">*</span></label>
+                <input class="control" id="r-survival" name="survival" type="number" inputmode="numeric"
+                       min="0" max="100" step="1" required
+                       aria-describedby="r-survival-hint err-survival">
+                <p class="field-hint" id="r-survival-hint">Share of planted seedlings alive in your sample plots.</p>
+                <p class="field-error" id="err-survival" data-error-for="survival"></p>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="form-section" id="r-observations" tabindex="-1">
+            <legend><span class="section-num" aria-hidden="true">2</span> What you observed</legend>
+            <p class="section-help">Choose any observations that apply to this visit.</p>
+            <div class="check-grid" id="r-observation-list"></div>
+            <p class="field-error" data-error-for="observations"></p>
+
+            <div class="field">
+              <label class="field-label" for="r-notes">Notes <span class="req" aria-hidden="true">*</span></label>
+              <textarea class="control" id="r-notes" name="notes" rows="6" maxlength="1200" required
+                        placeholder="What changed since the last visit? Note creek conditions, damage, wildlife or planting gaps."
+                        aria-describedby="r-notes-hint err-notes"></textarea>
+              <p class="field-hint" id="r-notes-hint">
+                A few clear sentences are enough. <span id="r-notes-count" class="counter">0 / 1200</span>
+              </p>
+              <p class="field-error" id="err-notes" data-error-for="notes"></p>
+            </div>
+          </fieldset>
+
+          <fieldset class="form-section">
+            <legend><span class="section-num" aria-hidden="true">3</span> Photos and recorder</legend>
+            <p class="section-help">Photos are optional in this sample workspace.</p>
+
+            <div class="field">
+              <label class="field-label" for="r-photos">Photos <span class="muted-note">(up to four)</span></label>
+              <input class="control control--file" id="r-photos" name="photos" type="file"
+                     accept="image/*" multiple aria-describedby="r-photos-hint">
+              <p class="field-hint" id="r-photos-hint">
+                Previews stay in this tab. The sample app stores file names only — a real version would upload originals.
+              </p>
+              <ul class="photo-grid" id="photo-preview"></ul>
+            </div>
+
+            <div class="field field--last">
+              <label class="field-label" for="r-recorder">Recorded by <span class="req" aria-hidden="true">*</span></label>
+              <input class="control" id="r-recorder" name="recorder" type="text" autocomplete="name" required
+                     placeholder="Your full name"
+                     aria-describedby="r-recorder-hint err-recorder">
+              <p class="field-hint" id="r-recorder-hint">So the team knows who logged the visit.</p>
+              <p class="field-error" id="err-recorder" data-error-for="recorder"></p>
+            </div>
+          </fieldset>
+
+          <div class="form-actions">
+            <button class="btn btn--primary" type="submit" id="r-submit">Save report</button>
+            <a class="btn btn--secondary" href="index.html">Cancel</a>
+            <p class="form-note">Sample only — saved in this browser, not sent anywhere.</p>
+          </div>
+        </form>
+      </div>
+
+      <aside class="report-aside" aria-label="Guidance for this report">
+        <section class="panel">
+          <h2>Before you start</h2>
+          <ul class="check-list">
+            <li>Sample a fixed transect so survival figures stay comparable between visits.</li>
+            <li>Read survival from marked quadrats, not from the whole site.</li>
+            <li>Note anything that would explain a change: tides, grazing, debris, erosion.</li>
+            <li>Keep notes short and factual so they can be compared later.</li>
+          </ul>
+        </section>
+
+        <section class="panel">
+          <h2>Photos stay local</h2>
+          <p>
+            Image previews are created in this tab and disappear when you leave. Real field
+            workflows upload originals to storage and keep a thumbnail URL with the report.
+          </p>
+        </section>
+
+        <section class="panel">
+          <h2>Sample data controls</h2>
+          <p>Added reports are kept in your browser. Restore the original sample set at any time.</p>
+          <button class="btn btn--secondary btn--block" type="button" data-reset-sample>Reset sample reports</button>
+        </section>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p>Mangrove Monitor · a sample-data demo. Not connected to live environmental data.</p>
+    <p><a href="index.html">Dashboard</a> · <a href="project.html">Projects</a> · <span data-year>2026</span></p>
+  </div>
+</footer>
+
+<script src="assets/js/mg-core.js" defer></script>
+<script src="assets/js/mg-ui.js" defer></script>
+<script src="assets/js/page-report.js" defer></script>
+</body>
+</html>

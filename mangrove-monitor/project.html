@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0c3a33">
+<title>Projects — Mangrove Monitor</title>
+<meta name="description" content="Restoration project goals, progress, field updates and monitoring sites — sample data.">
+<link rel="stylesheet" href="assets/css/mangrove.css">
+</head>
+<body class="page">
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html" aria-label="Mangrove Monitor home">
+      <span class="brand-mark" data-brand-mark aria-hidden="true"></span>
+      <span class="brand-text">
+        <strong>Mangrove Monitor</strong>
+        <span>Coastal forest tracking</span>
+      </span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="nav-toggle-bars" aria-hidden="true"></span>
+      Menu
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Primary">
+      <a href="index.html">Dashboard</a>
+      <a href="project.html">Projects</a>
+      <a href="report.html">Add a report</a>
+      <p class="sample-chip"><span class="sample-dot" aria-hidden="true"></span>Sample data</p>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap page-body">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="index.html">Dashboard</a></li>
+        <li aria-hidden="true">/</li>
+        <li><a href="project.html">Projects</a></li>
+        <li><span id="crumb-current" aria-current="page">Project</span></li>
+      </ol>
+    </nav>
+
+    <section class="project-hero" aria-labelledby="project-title">
+      <div class="project-hero-main">
+        <p class="eyebrow" id="project-region">Sample project</p>
+        <h1 id="project-title">Restoration project</h1>
+        <p class="project-summary" id="project-summary"></p>
+        <ul class="meta-grid" id="project-meta"></ul>
+      </div>
+
+      <aside class="project-side" aria-label="Project progress and switch">
+        <div class="field">
+          <label for="project-select">Choose a project</label>
+          <select class="control" id="project-select"></select>
+        </div>
+        <div id="project-progress" class="progress-block"></div>
+        <a class="btn btn--primary btn--block" id="project-cta" href="report.html">Add a monitoring report</a>
+        <p class="side-note">All progress figures are sample data modelled for this demo.</p>
+      </aside>
+    </section>
+
+    <div class="project-grid">
+      <section class="panel" aria-labelledby="goals-title">
+        <div class="panel-head">
+          <h2 id="goals-title">Goals and progress</h2>
+          <p>Targets from the sample project plan, compared with the latest reported values.</p>
+        </div>
+        <div id="goal-list" class="goal-list"></div>
+      </section>
+
+      <section class="panel" aria-labelledby="updates-title">
+        <div class="panel-head">
+          <h2 id="updates-title">Recent updates</h2>
+          <p>Short notes from the sample project team.</p>
+        </div>
+        <ol id="update-list" class="timeline"></ol>
+      </section>
+    </div>
+
+    <section class="panel map-panel" aria-labelledby="psites-title">
+      <div class="panel-head panel-head--row">
+        <div>
+          <h2 id="psites-title">Monitoring sites</h2>
+          <p>Sample coordinates plotted on the schematic coastline map.</p>
+        </div>
+        <p class="tag tag--soft">Schematic map · sample data</p>
+      </div>
+      <div class="map-layout">
+        <div id="project-map" class="map-host"></div>
+        <div class="map-side">
+          <h3 class="map-side-title">Selected site</h3>
+          <div id="project-site-detail" class="map-detail"></div>
+          <h3 class="map-side-title">Sites in this project</h3>
+          <ul id="project-sites" class="site-list"></ul>
+        </div>
+      </div>
+      <p class="legend-note">Markers show monitoring points only. A live version would add mangrove extent polygons and a street or satellite basemap.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="plogs-title">
+      <div class="panel-head">
+        <h2 id="plogs-title">Field reports for this project</h2>
+        <p>Sample monitoring reports logged at this project’s sites, newest first.</p>
+      </div>
+      <div id="project-reports" class="report-list"></div>
+    </section>
+
+    <p class="back-link"><a href="index.html">← Back to the dashboard</a></p>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p>Mangrove Monitor · a sample-data demo. Not connected to live environmental data.</p>
+    <p><a href="index.html">Dashboard</a> · <a href="report.html">Add a report</a> · <span data-year>2026</span></p>
+  </div>
+</footer>
+
+<script src="assets/js/mg-core.js" defer></script>
+<script src="assets/js/mg-ui.js" defer></script>
+<script src="assets/js/mg-map.js" defer></script>
+<script src="assets/js/page-project.js" defer></script>
+</body>
+</html>

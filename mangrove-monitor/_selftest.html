@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Mangrove Monitor — self test</title></head>
+<body>
+<pre id="log">running</pre>
+<script src="assets/js/mg-core.js"></script>
+<script>
+(function () {
+  var out = [];
+  try {
+  var data = window.MG.data;
+  var fmt = window.MG.fmt;
+
+  function log(label, value) {
+    out.push(label + ': ' + value);
+  }
+
+  // 1. Validation of an empty payload
+  var empty = data.validateReport({});
+  log('empty-errors', Object.keys(empty).sort().join('|'));
+
+  // 2. Invalid numbers and future date
+  var bad = data.validateReport({
+    date: '2030-01-01', siteId: 'nope', areaHa: '0', survival: '140', notes: 'short', recorder: 'A'
+  });
+  log('bad-errors', Object.keys(bad).sort().join('|'));
+
+  // 3. Valid report
+  var before = data.summary(data.defaultFilters());
+  var saved = data.addReport({
+    date: '2026-11-20',
+    siteId: 'pichavaram',
+    areaHa: '12.5',
+    survival: '88',
+    notes: 'Self test visit: canopy closing, two gaps flagged for December infill.',
+    recorder: 'Test Recorder',
+    observations: ['planting', 'wildlife', 'bogus']
+  });
+  log('save-ok', saved.ok);
+  log('save-errors', JSON.stringify(saved.errors || null));
+  log('saved-observations', saved.ok ? saved.report.observations.join('|') : 'n/a');
+  log('saved-area', saved.ok ? saved.report.areaHa : 'n/a');
+  var after = data.summary(data.defaultFilters());
+  log('latest-report-after', fmt.fmtDate(after.latestReport.date));
+  log('survival-before-after', before.survival + ' -> ' + after.survival);
+  log('report-count', before.reportCount + ' -> ' + after.reportCount);
+
+  // 4. Filters
+  var tn = data.normaliseFilters({ location: 'Tamil Nadu' });
+  log('tamil-nadu-sites', data.filterSites(tn).length + ' / area ' + data.summary(tn).areaHa);
+  var none = data.normaliseFilters({ project: 'none' });
+  log('monitoring-only-sites', data.filterSites(none).length);
+  var p1 = data.normaliseFilters({ project: 'p1' });
+  log('p1-sites', data.filterSites(p1).map(function (s) { return s.id; }).join('|'));
+  var swapped = data.normaliseFilters({ from: '2026-06-01', to: '2019-01-01' });
+  log('swapped-range', swapped.from + ' -> ' + swapped.to);
+  var singleYear = data.normaliseFilters({ from: '2025-01-01', to: '2025-12-31' });
+  log('single-year-series', data.aggregateSeries(singleYear).length);
+  log('single-year-change', data.summary(singleYear).changeHa + ' prev=' + data.summary(singleYear).prevYear);
+  log('series-cover', data.aggregateSeries(data.defaultFilters()).map(function (p) { return p.coverHa; }).join(','));
+  log('series-survival', data.aggregateSeries(data.defaultFilters()).map(function (p) { return p.survival; }).join(','));
+
+  // 5. Newest-first ordering
+  log('first-report', data.reports()[0].id + ' ' + data.reports()[0].date);
+
+  // 6. Persistence across a reload (same page load reads storage once)
+  log('storage-key', data.DB_KEY);
+
+  document.getElementById('log').textContent = out.join('\n');
+  document.title = 'test-done';
+  } catch (err) {
+    document.getElementById('log').textContent = out.join('\n') + '\nFAILED: ' + (err && err.message) + '\n' + (err && err.stack);
+  }
+})();
+</script>
+</body>
+</html>
